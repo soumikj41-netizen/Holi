@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Holi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle at top, #ff0080, #7928ca, #2af598);
+  color:white;
+}
+
+/* CENTER CARD */
+.card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background: rgba(0,0,0,0.45);
+  padding:30px 25px;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(255,255,255,0.4);
+  text-align:center;
+  z-index:10;
+}
+
+.card h1{
+  font-size:2.3rem;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+.card p{
+  margin:10px 0 20px;
+  font-size:1.1rem;
+}
+
+button{
+  padding:14px 26px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:30px;
+  background:#ffdd00;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff4d4d;
+  color:white;
+  transform:scale(1.1);
+}
+
+/* FLOATING DOT */
+.color{
+  position:absolute;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  0%{ transform:translateY(0); }
+  100%{ transform:translateY(-120vh); }
+}
+
+/* REALISTIC GULAL PARTICLES */
+.particle{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  filter: blur(1.2px);
+  animation: gulal 1.2s ease-out forwards;
+}
+
+@keyframes gulal{
+  0%{
+    transform:translate(0,0) scale(1);
+    opacity:1;
+  }
+  70%{ opacity:0.8; }
+  100%{
+    transform:translate(var(--x), var(--y)) scale(1.4);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SOFT BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="https://image2url.com/r2/default/audio/1772474143777-16f38b45-fc1c-4a47-9939-20969c235464.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>🌸 Happy Holi 🌸</h1>
+  <br>
+  <p>তোর জীবন হোক আরো রঙিন, শান্ত আর সুন্দর— শুভ হোলি 🌼”</p>
+  <br>
+  <p>সৌমিক</p>
+  <button id="throwBtn">Throw Colour 🎨</button>
+</div>
+
+<script>
+function randomColor(){
+  return `hsl(${Math.random()*360},100%,60%)`;
+}
+
+/* CREATE FLOATING DOT */
+function createColorDot(){
+  const dot = document.createElement("div");
+  dot.className = "color";
+  dot.style.left = Math.random()*100 + "vw";
+  dot.style.bottom = "-20px";
+  dot.style.background = randomColor();
+  dot.style.animationDuration = (Math.random()*2.5 + 3.5) + "s";
+
+  document.body.appendChild(dot);
+
+  const check = setInterval(()=>{
+    const rect = dot.getBoundingClientRect();
+    const middle = window.innerHeight / 2;
+
+    if(rect.top <= middle){
+      gulalBlast(rect.left + 9, rect.top + 9);
+      dot.remove();
+      clearInterval(check);
+    }
+  },40);
+}
+
+/* REALISTIC GULAL BLAST */
+function gulalBlast(x,y){
+  const particles = 70;
+
+  for(let i=0;i<particles;i++){
+    const p = document.createElement("div");
+    p.className = "particle";
+
+    const size = Math.random()*10 + 4;
+    p.style.width = size + "px";
+    p.style.height = size + "px";
+    p.style.left = x + "px";
+    p.style.top = y + "px";
+    p.style.background = randomColor();
+    p.style.opacity = Math.random()*0.6 + 0.4;
+
+    const dx = (Math.random()-0.5) * 280;
+    const dy = (Math.random()-0.5) * 200 + 140;
+
+    p.style.setProperty("--x", dx + "px");
+    p.style.setProperty("--y", dy + "px");
+
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1200);
+  }
+}
+
+/* BUTTON ACTION + MUSIC START */
+const music = document.getElementById("bgMusic");
+music.volume = 0.35; // soft volume
+
+document.getElementById("throwBtn").addEventListener("click", ()=>{
+  music.play();
+  for(let i=0;i<6;i++){
+    setTimeout(createColorDot, i*150);
+  }
+});
+</script>
+
+</body>
+</html>
